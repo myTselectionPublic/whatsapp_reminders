@@ -1,0 +1,14 @@
+{
+  "domain": "whatsapp_reminders",
+  "name": "WhatsApp Unread Reminders",
+  "after_dependencies": ["whatsapp", "mobile_app"],
+  "codeowners": ["@myTselectionPublic"],
+  "config_flow": true,
+  "documentation": "https://github.com/myTselectionPublic/whatsapp_reminders",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/myTselectionPublic/whatsapp_reminders/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.2.1"
+}

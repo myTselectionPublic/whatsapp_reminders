@@ -1,0 +1,25 @@
+name: Publish release
+on:
+  push:
+    tags: ['[0-9]*.[0-9]*.[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the release tag and HACS package
+        run: python3 tests/check_package.py "$GITHUB_REF_NAME"
+      - name: Publish the tagged source for HACS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "WhatsApp Unread Reminders $GITHUB_REF_NAME"
