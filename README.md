@@ -52,11 +52,6 @@ On iPhone, touch and hold the notification to reveal **Stop reminders**. On Appl
 2. Find **WhatsApp Unread Reminders** in HACS and download the latest release. Restart Home Assistant.
 3. For a first installation, open **Settings → Devices & services → Add integration**. Select **WhatsApp Unread Reminders**, choose the FaserF account and the phone's notification action, then save.
 
-### Switch an existing manual installation to HACS
-
-Back up Home Assistant, then follow steps 1 and 2 above. Keep your existing **WhatsApp Unread Reminders** entry. HACS installs to the same `custom_components/whatsapp_reminders` directory and the domain stays the same. After restarting, check your settings under **Configure**. If HACS reports a folder conflict, move only the old `whatsapp_reminders` folder outside `custom_components`, retry the download and restart once the download finishes.
-
-Future releases appear separately in HACS. Updating reminders does not install or update `whatsapp` or the Docker gateway.
 
 ### Manual installation on Home Assistant Container
 
@@ -74,11 +69,6 @@ Future releases appear separately in HACS. Updating reminders does not install o
 
 For Apple Watch alerts, enable Home Assistant notification mirroring under **Watch → Notifications** on your iPhone. Test with the phone locked and the watch worn and unlocked. Apple normally routes the alert to one device. See [Apple's notification routing guide](https://support.apple.com/en-us/108369).
 
-### Upgrade from 1.0 or 1.1
-
-Copy the new `whatsapp_reminders` folder over the existing one and restart Home Assistant. Keep the existing entry. Version 1.2 merges pending messages into one overview and removes the old grouping option. Existing custom timing settings carry over, so check both intervals if you previously used one-minute tests. Refresh the browser if the icon or settings look outdated.
-
-You can keep managing the original FaserF integration independently through HACS.
 
 ## Settings
 
