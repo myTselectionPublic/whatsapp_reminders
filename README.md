@@ -16,7 +16,6 @@ Get one reminder for all outstanding WhatsApp conversations every five minutes. 
 | WhatsApp Gateway | Keep the existing linked session, image, ports and volumes. No Docker Compose changes or new pairing are needed. |
 | Home Assistant Companion app | Enable notifications and verify the phone's `notify.mobile_app_…` action under **Developer Tools → Actions**. |
 | WhatsApp Unread Reminders (`whatsapp_reminders`) | Install this separate custom integration and select one FaserF account and one mobile notification target. |
-| WhatsApp Read Probe | Optional diagnostic only. If installed, run `whatsapp_read_probe.stop`, then disable or remove the probe. |
 
 The reminders integration uses FaserF's existing API key. It requires no daily one-time code, separate login, extra container, blueprint or automation. Disable any older reminder automation to avoid duplicate alerts.
 
