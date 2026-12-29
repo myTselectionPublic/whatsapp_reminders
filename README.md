@@ -86,14 +86,30 @@ Open **Settings → Devices & services → WhatsApp Unread Reminders → Configu
 | Show sender names and counts | On | Turn off to hide names and individual counts. The total stays visible. |
 | Show message text | Off | Include up to 200 characters from one eligible message when available. |
 | Clear notification after reading | On | Request removal of the shared notification when its messages clear. |
+| Increase volume using iOS Critical Alerts | Off | Allow later reminders to sound even in Silent mode or Focus. |
+| Normal reminders before the first critical alert | 3 | The fourth reminder is the first with an explicit volume. |
+| First critical alert volume | 40% | Absolute volume requested for the first critical alert. |
+| Volume increase | 10 percentage points | Amount added at each increase. |
+| Increase after this many alerts at each volume | 1 | Set to 2 to play twice at each volume before increasing. |
+| Maximum critical alert volume | 80% | Later alerts remain at this level until the series ends. |
 
 During quiet hours, read checks continue. When quiet hours end, the next eligible check sends one current overview without replaying missed alerts. The maximum resets when the messages in the last overview have been cleared or stopped.
 
 **Muted chats require manual exclusion.** The stock gateway does not reliably expose WhatsApp mute settings. If a phone number does not match, use the chat ID in `raw.key.remoteJid` from the `whatsapp_message_received` event. That event may contain private messages and numbers. Keep it private.
 
+### Increase reminder volume on iPhone
+
+**Critical Alerts can sound through Silent mode and Do Not Disturb.** This option starts off, including on upgrade. To use it, allow **Critical Alerts** for Home Assistant in your iPhone notification settings. Then turn on **Increase volume using iOS Critical Alerts** in the integration's **Configure** screen. Home Assistant quiet hours still suppress reminders.
+
+With the default timing and escalation settings, reminders 1–3 use your normal notification sound. Reminder 4 requests 40% volume, then 50%, 60%, 70% and finally 80% for reminder 8 and later. iOS controls the initial normal volume, so choose a starting percentage that makes sense for your phone. The integration does not adjust your device's volume settings or independently control Apple Watch volume.
+
+The shared counter advances only when Home Assistant successfully sends a reminder. Polls, failed sends and quiet hours do not advance it. The counter survives reloads and restarts. Clearing the series or tapping **Stop reminders** resets it. If you enable escalation during a series, previously sent reminders count toward the threshold.
+
+Keep the maximum reminder count above the number of normal reminders or use 0 for unlimited. The volume cap must be at least the first critical volume. iOS can keep earlier critical alerts visible even when the integration sends a replacement or clear request. See the [Companion app Critical Alerts guide](https://companion.home-assistant.io/docs/notifications/critical-notifications/) and [notification replacement limits](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing).
+
 ## Test the reminders
 
-Temporarily set the first delay and repeat to **1 minute**, polling to **5 seconds**, maximum reminders to **2**, and both quiet times to **00:00**.
+Leave volume escalation off for this test. Temporarily set the first delay and repeat to **1 minute**, polling to **5 seconds**, maximum reminders to **2**, and both quiet times to **00:00**.
 
 1. Ask two contacts to send direct messages a few seconds apart. Keep both chats closed on all devices. Expect one overview after about a minute.
 2. Read one chat. The second overview should show only the remaining sender. Read that chat and check that the pending count reaches zero.

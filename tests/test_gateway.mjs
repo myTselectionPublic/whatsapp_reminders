@@ -11,7 +11,7 @@ const s = getSession('secondary');
 s.sock = { ev: new EventEmitter() };
 s.isConnected = true;
 registerAckListener(s);
-for (const id of ['one', 'two', 'three', 'four', 'five']) {
+for (const id of ['one', 'two', 'three', 'four', 'five', 'seven', 'eight']) {
   const key = { id, remoteJid: '123@lid', fromMe: false };
   s.messageStore.set(id, {key, pushName: 'Maya', message: {conversation: 'test preview'}});
 }

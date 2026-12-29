@@ -27,6 +27,7 @@ from .gateway import (
     state,
 )
 from .summary import ICON, Overview, display_name
+from .volume import reminder_sound
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -326,7 +327,7 @@ class Manager:
                 }
             ],
             "url": "whatsapp://",
-            "push": {"sound": "default"},
+            "push": {"sound": reminder_sound(self.options, self.digest.sent)},
             **ICON,
         }
         if not await self.notify(target, message, payload, title):

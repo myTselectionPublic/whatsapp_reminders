@@ -59,6 +59,12 @@ def schema(
             field("show_senders", True): bool,
             field("preview", False): bool,
             field("clear", True): bool,
+            field("escalate_volume", False): bool,
+            field("volume_after", 3): number(1, 1000),
+            field("volume_start", 40): number(1, 100),
+            field("volume_step", 10): number(1, 100),
+            field("volume_every", 1): number(1, 1000),
+            field("volume_cap", 80): number(1, 100),
         }
     )
 
@@ -83,6 +89,17 @@ async def show(
             errors["base"] = "auto_read"
         elif user_input["notify"] not in targets:
             errors["base"] = "invalid_notify"
+        elif (
+            user_input["escalate_volume"]
+            and user_input["volume_cap"] < user_input["volume_start"]
+        ):
+            errors["volume_cap"] = "invalid_volume_cap"
+        elif (
+            user_input["escalate_volume"]
+            and user_input["maximum"]
+            and user_input["maximum"] <= user_input["volume_after"]
+        ):
+            errors["volume_after"] = "unreachable_volume"
         else:
             try:
                 await validate(hass, source)

@@ -36,6 +36,7 @@ def main():
         "gateway",
         "manager",
         "summary",
+        "volume",
         "sensor",
         "binary_sensor",
         "switch",

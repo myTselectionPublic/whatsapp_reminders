@@ -17,7 +17,13 @@
           "quiet_end": "Quiet hours end (same as start disables quiet hours)",
           "show_senders": "Show sender names and counts on the lock screen",
           "preview": "Show message text in notifications",
-          "clear": "Clear the tagged notification after reading"
+          "clear": "Clear the tagged notification after reading",
+          "escalate_volume": "Increase volume using iOS Critical Alerts (can override Silent mode and Focus)",
+          "volume_after": "Normal reminders before the first critical alert",
+          "volume_start": "First critical alert volume (%)",
+          "volume_step": "Volume increase (percentage points)",
+          "volume_every": "Increase after this many alerts at each volume",
+          "volume_cap": "Maximum critical alert volume (%)"
         }
       }
     },
@@ -30,7 +36,9 @@
       "cannot_connect": "Could not connect to the gateway.",
       "rate_limited": "Gateway rate limit reached. Try again later.",
       "auto_read": "Turn off automatic Mark as read in your FaserF options.",
-      "invalid_notify": "Select an available mobile app notification action."
+      "invalid_notify": "Select an available mobile app notification action.",
+      "invalid_volume_cap": "Set the maximum volume at or above the first critical alert volume.",
+      "unreachable_volume": "Use fewer normal reminders than the maximum reminder count, or set the maximum to 0 for unlimited reminders."
     },
     "abort": {
       "single_instance_allowed": "Already configured. Open Configure to edit your settings.",
@@ -56,7 +64,13 @@
           "quiet_end": "Quiet hours end (same as start disables quiet hours)",
           "show_senders": "Show sender names and counts on the lock screen",
           "preview": "Show message text in notifications",
-          "clear": "Clear the tagged notification after reading"
+          "clear": "Clear the tagged notification after reading",
+          "escalate_volume": "Increase volume using iOS Critical Alerts (can override Silent mode and Focus)",
+          "volume_after": "Normal reminders before the first critical alert",
+          "volume_start": "First critical alert volume (%)",
+          "volume_step": "Volume increase (percentage points)",
+          "volume_every": "Increase after this many alerts at each volume",
+          "volume_cap": "Maximum critical alert volume (%)"
         }
       }
     },
@@ -69,7 +83,9 @@
       "cannot_connect": "Could not connect to the gateway.",
       "rate_limited": "Gateway rate limit reached. Try again later.",
       "auto_read": "Turn off automatic Mark as read in your FaserF options.",
-      "invalid_notify": "Select an available mobile app notification action."
+      "invalid_notify": "Select an available mobile app notification action.",
+      "invalid_volume_cap": "Set the maximum volume at or above the first critical alert volume.",
+      "unreachable_volume": "Use fewer normal reminders than the maximum reminder count, or set the maximum to 0 for unlimited reminders."
     },
     "abort": {
       "single_instance_allowed": "Already configured. Open Configure to edit your settings.",

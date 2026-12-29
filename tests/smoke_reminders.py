@@ -135,6 +135,7 @@ async def main():
         assert pushes[0]["message"] == "From Maya (2) · Leo · Ava · +1 more"
         assert pushes[0]["data"]["notification_icon"] == "mdi:message-badge"
         assert pushes[0]["data"]["color"] == "#008765"
+        assert pushes[0]["data"]["push"]["sound"] == "default"
         first_action = pushes[0]["data"]["actions"][0]
         assert first_action["title"] == "Stop reminders"
         mgr.batches["23@lid"].ids["23"] -= 301
@@ -257,6 +258,80 @@ async def main():
             "PASS one shared deadline, stale action, post-reload stop and new messages",
             flush=True,
         )
+        from custom_components.whatsapp_reminders.volume import reminder_sound
+
+        assert reminder_sound({}, 200) == "default"
+        assert reminder_sound(entry.options, 200) == "default"
+        result = await options.async_init(entry.entry_id)
+        params = dict(
+            entry.options,
+            escalate_volume=True,
+            volume_after=2,
+            volume_start=35,
+            volume_step=20,
+            volume_every=2,
+            volume_cap=65,
+        )
+        result = await options.async_configure(result["flow_id"], params)
+        assert result["errors"]["volume_after"] == "unreachable_volume"
+        params.update(maximum=0, volume_cap=25)
+        result = await options.async_configure(result["flow_id"], params)
+        assert result["errors"]["volume_cap"] == "invalid_volume_cap"
+        params["volume_cap"] = 65
+        result = await options.async_configure(result["flow_id"], params)
+        assert result["type"] == "create_entry", result
+        await hass.async_block_till_done()
+        await asyncio.sleep(0.25)
+        mgr = entry.runtime_data
+        await send("seven")
+        mgr.batches["123@lid"].ids["seven"] -= 301
+        for index, volume in enumerate(
+            [None, None, 0.35, 0.35, 0.55, 0.55, 0.65, 0.65, 0.65]
+        ):
+            if index == 3:
+                await config.async_reload(entry.entry_id)
+                await hass.async_block_till_done()
+                await asyncio.sleep(0.25)
+                mgr = entry.runtime_data
+            assert mgr.digest.sent == index
+            mgr.digest.last -= 301
+            if index == 2:
+                with patch(
+                    "custom_components.whatsapp_reminders.manager.quiet",
+                    return_value=True,
+                ):
+                    await mgr.cycle()
+                with patch.object(mgr, "notify", return_value=False):
+                    await mgr.cycle()
+                assert mgr.digest.sent == index and len(pushes) == 7 + index
+            await mgr.cycle()
+            sound = pushes[-1]["data"]["push"]["sound"]
+            expected = (
+                "default"
+                if volume is None
+                else {"name": "default", "critical": 1, "volume": volume}
+            )
+            assert sound == expected, (index, sound)
+            assert len(pushes) == 8 + index
+        hass.bus.async_fire(
+            "mobile_app_notification_action",
+            {"action": pushes[-1]["data"]["actions"][0]["action"]},
+        )
+        await asyncio.sleep(0.3)
+        assert mgr.digest.sent == 0 and pushes[-1]["message"] == "clear_notification"
+        assert "push" not in pushes[-1]["data"]
+        await send("eight")
+        mgr.batches["123@lid"].ids["eight"] -= 301
+        mgr.digest.last -= 301
+        await mgr.cycle()
+        assert pushes[-1]["data"]["push"]["sound"] == "default"
+        await read("eight")
+        await mgr.cycle()
+        assert mgr.digest.sent == 0 and not mgr.batches
+        print(
+            "PASS opt-in critical volume, validation, steps, cap, reload, quiet hours, failed sends and reset",
+            flush=True,
+        )
         await hass.services.async_call(
             "switch",
             "turn_off",
@@ -264,7 +339,7 @@ async def main():
             blocking=True,
         )
         assert not mgr.batches and not mgr.enabled
-        assert len(pushes) == 7
+        assert len(pushes) == 19
         print(
             "PASS missing, early read, options, preview, maximum and switch", flush=True
         )
